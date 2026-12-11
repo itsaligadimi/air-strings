@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Strings - play music with your hands</title>
+  <meta name="description" content="Pinch with both hands to stretch a string in mid-air, then pluck it with your finger. Browser-only, webcam hand tracking.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="video" playsinline muted></video>
+  <canvas id="stage"></canvas>
+
+  <header class="title">Air Strings</header>
+  <div id="status" class="status" role="status"></div>
+  <div id="hint" class="hint" hidden>Pinch with both hands and pull apart to make a string &middot; swipe a fingertip across it to play &middot; hold a one-hand pinch on a string to delete it</div>
+
+  <div id="controls" class="controls" hidden>
+    <button id="undo" title="Undo last string (Z)">Undo <kbd>Z</kbd></button>
+    <button id="clear" title="Clear all strings (C)">Clear <kbd>C</kbd></button>
+    <select id="scale" aria-label="Scale"></select>
+  </div>
+
+  <a class="badge" href="https://instagram.com/alighadimi.log" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/>
+    </svg>
+    <span>@alighadimi.log</span>
+  </a>
+
+  <div id="start" class="overlay">
+    <div class="card">
+      <h1>Air Strings</h1>
+      <p>Pinch your thumb and index finger on <b>both hands</b>, pull them apart to stretch a string, and let go. Swipe a fingertip across it to play. Longer strings sound lower.</p>
+      <button id="startBtn" class="primary">Start</button>
+      <p class="small">Uses your webcam in the browser only. Nothing is uploaded.</p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
