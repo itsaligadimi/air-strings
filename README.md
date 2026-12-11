@@ -47,6 +47,7 @@ Then open http://localhost:8080 (or whatever port is printed) and allow camera a
 - `src/audio.js` - Karplus-Strong plucked-string synthesis rendered to buffers, played through a little echo and a generated reverb with a limited number of simultaneous voices.
 - `src/geometry.js` - small pure helpers (segment intersection, pinch logic).
 - `src/main.js` - camera, render loop, controls and the mouse fallback.
+- `src/analytics.js` - guarded Umami usage events (start, camera, hands, string and pluck milestones, engaged time).
 
 ## Tests
 
@@ -61,6 +62,10 @@ python3 tests/smoke.py   # headless Chromium load + mouse-fallback test (needs p
 - Needs a recent Chromium, Firefox or Safari with webcam and WebAudio; hand tracking runs best with a GPU.
 - Hand tracking can lose a hand in poor light or when hands overlap; strings you already made are unaffected.
 - The model and MediaPipe runtime are downloaded from a CDN on first start, so an internet connection is needed.
+
+## Analytics
+
+This site uses [Umami](https://umami.is), self-hosted at analytics.creplory.com, to collect anonymous, cookieless page and event stats: visits, visit duration, and a few usage milestones (start clicked, camera allowed or not, first hands detected, strings made, plucks, time spent playing). No camera data ever leaves the browser; video and hand tracking stay on your device. Local runs on `localhost` are not counted.
 
 ## License
 

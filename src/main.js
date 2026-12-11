@@ -7,6 +7,7 @@ import { StringStore, drawString } from './strings.js';
 import { AudioEngine } from './audio.js';
 import { SCALES, buildNotes, lengthToIndex } from './music.js';
 import { dist, pointSegmentDistance } from './geometry.js';
+import * as analytics from './analytics.js';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video');
@@ -115,13 +116,17 @@ function drawHand(slot) {
 
 /** Keep a finished line as a string unless it is just an accidental tap. */
 function addIfLongEnough(line, now) {
-  if (dist(line.a, line.b) / Math.hypot(W, H) >= MIN_STRING) store.add(line.a, line.b, W, H, now);
+  if (dist(line.a, line.b) / Math.hypot(W, H) >= MIN_STRING) {
+    store.add(line.a, line.b, W, H, now);
+    analytics.stringCreated();
+  }
 }
 
 /** Trigger sound + vibration for a plucked string. */
 function pluck(s, velocity, now) {
   store.pluck(s, velocity, now);
   audio.pluck(noteFor(s).freq, velocity);
+  analytics.plucked();
 }
 
 /** Check one fingertip against all strings. `id` keeps its previous position. */
@@ -186,7 +191,12 @@ function frame(now) {
   let live = null;
   if (cameraOn && tracker.landmarker) {
     const slots = tracker.update(video, now, makeMapper());
-    for (const slot of slots) if (slot.present) drawHand(slot);
+    for (const slot of slots) {
+      if (slot.present) {
+        drawHand(slot);
+        analytics.handsDetected(); // first time only; cheap to call every frame
+      }
+    }
     live = processHands(slots, now);
   }
 
@@ -275,6 +285,7 @@ async function startCamera() {
 }
 
 async function start() {
+  analytics.startClicked();
   $('start').hidden = true;
   $('controls').hidden = false;
   $('hint').hidden = false;
@@ -282,7 +293,9 @@ async function start() {
   setStatus('Starting camera...');
   try {
     await startCamera();
+    analytics.cameraGranted();
   } catch (err) {
+    analytics.cameraFailed(err);
     console.warn('camera unavailable:', err);
     setStatus(cameraMessage(err));
     return;
